@@ -38,3 +38,12 @@ jobs:
           go build -o /dev/null ./...
       - name: Run tests with race detection
         run: go test -count=1 -race -timeout=8m ./...
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the Linux image without publishing
+        run: docker build --tag local-check:ci .

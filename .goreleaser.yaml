@@ -1,7 +1,7 @@
 version: 2
 # Make sure to check the documentation at https://goreleaser.com
 env:
-  - GIT_URL=https://github.com/stulzq/azure-openai-proxy
+  - GIT_URL=https://github.com/soulteary/azure-openai-proxy
 before:
   hooks:
     - go mod tidy
@@ -86,4 +86,4 @@ changelog:
       order: 9999
 release:
   footer: |
-    **Full Changelog**: https://github.com/stulzq/azure-openai-proxy/compare/{{ .PreviousTag }}...{{ .Tag }}
+    **Full Changelog**: https://github.com/soulteary/azure-openai-proxy/compare/{{ .PreviousTag }}...{{ .Tag }}

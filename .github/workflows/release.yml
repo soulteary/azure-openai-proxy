@@ -13,6 +13,9 @@ on:
 
 jobs:
   build-image:
+    permissions:
+      contents: read
+      packages: write
     runs-on: ubuntu-latest
     steps:
       - name: Set up QEMU
@@ -58,6 +61,8 @@ jobs:
           cache-to: type=gha,mode=max
 
   goreleaser:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     if: ${{ github.event.inputs.tag == '' }}
     steps:
@@ -77,6 +82,6 @@ jobs:
         with:
           distribution: goreleaser
           version: v2.20.7
-          args: release --rm-dist
+          args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
